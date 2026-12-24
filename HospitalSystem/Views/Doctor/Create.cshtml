@@ -1,0 +1,39 @@
+@model BookViewModel
+@{ ViewData["Title"] = "Book Appointment"; }
+<div class="panel shadow p-4 mx-auto" style="max-width:640px">
+    <h1 class="h4 text-center">Make Appointment with Doctor @Model.Doctor!.Name</h1>
+    <p class="text-muted">@Model.Doctor.Specialization</p>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="DoctorId" />
+
+        <label asp-for="PatientName" class="form-label"></label>
+        <input asp-for="PatientName" class="form-control" required />
+        <span asp-validation-for="PatientName" class="text-danger"></span>
+
+        <label asp-for="Date" class="form-label mt-3"></label>
+        <input asp-for="Date" class="form-control" required
+               min="@DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" />
+        <div class="form-text">Sunday to Thursday only.</div>
+        <span asp-validation-for="Date" class="text-danger"></span>
+
+        <label asp-for="Time" class="form-label mt-3 d-block"></label>
+        <select asp-for="Time" asp-items="@((List<SelectListItem>)ViewBag.Slots)" class="form-select" required>
+            <option value="">Choose a time</option>
+        </select>
+        <span asp-validation-for="Time" class="text-danger"></span>
+
+        <button class="btn btn-success d-block mx-auto mt-4">Save Appointment</button>
+    </form>
+</div>
+
+<script>
+    // Instant warning for Friday/Saturday (the server checks it too)
+    const date = document.getElementById('Date');
+    date.addEventListener('input', () => {
+        const day = new Date(date.value).getUTCDay(); // 5 = Friday, 6 = Saturday
+        date.setCustomValidity(day === 5 || day === 6 ? 'Choose a day from Sunday to Thursday.' : '');
+        date.reportValidity();
+    });
+</script>

@@ -1,0 +1,36 @@
+@using System.Globalization
+@model List<Appointment>
+@{ ViewData["Title"] = "Appointments"; }
+<h1 class="h2 mb-3 text-center">All Appointments</h1>
+
+@if (TempData["Success"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="panel p-3">No appointments yet. <a asp-controller="Doctor" asp-action="Index">Make an appointment</a></p>
+}
+else
+{
+    <div class="table-responsive panel p-3">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Time</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.PatientName</td>
+                        <td>@a.Doctor!.Name</td>
+                        <td>@a.Doctor.Specialization</td>
+                        <td>@a.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                        <td>@a.Time.ToString("HH:mm", CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
